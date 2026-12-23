@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cadastro de produtos e serviços</title><meta name="description" content="Cadastre seus produtos e serviços com fotos e preços, direto do celular."><meta name="robots" content="noindex"><meta name="theme-color" content="#2438c9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232438c9'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h8' stroke='%23ffd23f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#171a3d;--mut:#555a7d;--ln:#c9cde6;--sf:#f0f2fc;--ac:#2438c9;--sun:#ffd23f;--bad:#b3202a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#fff;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:40px}
+header{background:var(--ac);color:#fff;padding:22px 16px 18px}header>div,main{max-width:680px;margin:auto}
+h1{font-size:clamp(25px,6vw,34px);line-height:1.12;margin:0 0 6px;letter-spacing:-.02em;text-wrap:balance}header p{margin:0;max-width:52ch}
+nav{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--ln)}nav>div{max-width:680px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav button{border:0;border-bottom:4px solid transparent;border-radius:0;background:none;color:var(--mut);min-height:52px;padding:6px}nav button[aria-current]{color:var(--ink);border-color:var(--sun)}
+main{padding:20px 16px}h2{font-size:23px;line-height:1.2;margin:0 0 4px}h3{font-size:18px;margin:0;line-height:1.3;overflow-wrap:anywhere}p{margin:4px 0 12px}
+label.f{display:block;font-weight:650;margin:18px 0 0}label.f small,.mut{font-weight:400;color:var(--mut);font-size:15px}label.f small{display:block}
+input,select,textarea{font:inherit;font-weight:400;color:inherit;background:#fff;width:100%;min-height:50px;border:1.5px solid #8a8fb3;border-radius:10px;padding:10px 12px;margin-top:6px}textarea{min-height:120px;resize:vertical}
+input[type=checkbox]{width:24px;height:24px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--ac)}.ck{display:flex;gap:12px;margin:18px 0;align-items:flex-start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+button,.bt{font:inherit;font-weight:650;min-height:50px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--ac);background:#fff;color:var(--ac);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.pri{background:var(--ac);color:#fff}.wide{width:100%;margin-top:14px}.lk{border:0;background:none;padding:8px 4px}.del{color:var(--bad);border-color:var(--bad)}
+:focus-visible,.bt:focus-within{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+#li{list-style:none;padding:0;margin:16px 0 0}#li li{border-top:1px solid var(--ln)}#li button{width:100%;border:0;border-radius:0;color:inherit;display:grid;grid-template-columns:72px 1fr;gap:14px;text-align:left;padding:12px 0;font-weight:400;justify-content:stretch}
+#li img,.nf{width:72px;height:72px;object-fit:cover;border-radius:10px;background:var(--sf);display:block}.nf{display:grid;place-items:center;font-size:13px;color:var(--mut);text-align:center;line-height:1.2}
+.bad{color:var(--bad);font-weight:600}
+dialog{border:0;padding:0;width:100%;max-width:680px;height:100dvh;max-height:none;margin:0 auto;color:inherit}dialog::backdrop{background:#171a3d99}
+.dh{position:sticky;top:0;background:#fff;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--ln)}.db{padding:4px 16px 40px}
+#fo{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin:10px 0}#fo div{position:relative}#fo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+#fo button{min-height:44px;width:100%;padding:4px;border:0;font-size:15px}#fo span{position:absolute;left:6px;top:6px;background:var(--sun);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700}
+.bt input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+#pb{padding-left:0;list-style:none}#pb button{text-align:left;justify-content:flex-start;color:var(--bad);border:0;padding:8px 0;min-height:44px;text-decoration:underline}
+.sum{background:var(--sf);border-radius:10px;padding:14px 16px;margin:14px 0}.sum p{margin:0}
+#t{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:9;border:0;inset-inline-end:auto;top:auto;margin:0;height:auto}#t button{color:var(--sun);border:0;background:none;min-height:40px;padding:4px 10px;margin-left:8px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<header><div><h1>Cadastre seus produtos e serviços</h1><p>Preencha no seu ritmo. Tudo fica salvo neste aparelho até você enviar.</p></div></header>
+<nav aria-label="Etapas"><div><button data-tab="1">1. Negócio</button><button data-tab="2">2. Itens</button><button data-tab="3">3. Enviar</button></div></nav>
+<noscript><main>Ative o JavaScript do navegador para usar este formulário.</main></noscript>
+<main>
+<section id="s1"><h2>Seu negócio</h2><p class="mut">Só o nome e o WhatsApp são obrigatórios.</p>
+<form id="neg" autocomplete="on">
+<label class="f">Nome do negócio<input name="nome" maxlength="100" autocomplete="organization"></label>
+<label class="f">Seu nome<input name="resp" maxlength="100" autocomplete="name"></label>
+<label class="f">WhatsApp com DDD<input name="zap" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" placeholder="(81) 99999-9999"></label>
+<label class="f">Tipo de negócio<select name="tipo"><option value="">Escolha</option><option>Passeios e turismo</option><option>Hospedagem</option><option>Restaurante, bar ou lanches</option><option>Loja ou artesanato</option><option>Beleza e bem-estar</option><option>Transporte</option><option>Outros serviços</option></select></label>
+<label class="f">Cidade e bairro<input name="local" maxlength="120"></label>
+<label class="f">Dias e horários de atendimento<input name="hora" maxlength="160" placeholder="Todos os dias, das 8h às 18h"></label>
+<label class="f">Formas de pagamento<small>Não escreva chave Pix, senha ou número de cartão aqui.</small><input name="pag" maxlength="160" placeholder="Pix, dinheiro, cartão em até 3x"></label>
+<label class="f">Instagram ou site<input name="site" maxlength="160"></label>
+<label class="f">Conte sobre o seu negócio<textarea name="sobre" maxlength="500" placeholder="O que você faz e por que os clientes gostam"></textarea></label>
+</form><button class="pri wide" data-tab="2">Continuar para os itens</button></section>
+<section id="s2" hidden><h2>Produtos e serviços</h2><p class="mut" id="ct"></p><button class="pri wide" id="add">Adicionar item</button><ul id="li"></ul><button class="wide" id="go3" data-tab="3">Continuar para o envio</button></section>
+<section id="s3" hidden><h2>Conferir e enviar</h2><div class="sum" id="sm"></div><div id="pbx"><p><b>Falta preencher:</b></p><ul id="pb"></ul></div>
+<label class="ck"><input type="checkbox" id="ok1"><span>Os textos e as fotos são meus ou tenho autorização para usar, inclusive das pessoas que aparecem. Podem ser usados para criar o meu catálogo.</span></label>
+<label class="ck"><input type="checkbox" id="ok2"><span>Aceito conversar sobre parceiros revenderem meus produtos e serviços. <span class="mut">(opcional)</span></span></label>
+<button class="pri wide" id="env">Enviar pelo WhatsApp</button><button class="wide" id="bai">Baixar o arquivo</button>
+<p class="mut" id="dica" style="margin-top:12px"></p>
+<hr style="border:0;border-top:1px solid var(--ln);margin:28px 0"><h3>Continuar em outro aparelho</h3><p class="mut">Abra aqui um arquivo que você baixou antes. Ele substitui o que está nesta tela.</p><label class="bt">Abrir arquivo<input type="file" id="imp" accept=".html,text/html"></label>
+</section></main>
+<dialog id="dl" aria-labelledby="dt"><div class="dh"><h2 id="dt" style="margin:0">Item</h2><button class="pri" id="fim">Pronto</button></div><div class="db"><form id="it">
+<label class="f">Nome<input name="nome" maxlength="150" placeholder="Passeio de buggy, 4 horas"></label>
+<div class="two"><label class="f">Preço em reais<input name="preco" inputmode="decimal" maxlength="14" placeholder="150,00"></label><label class="f">Preço por<select name="por"><option>unidade</option><option>pessoa</option><option>grupo</option><option>hora</option><option>diária</option><option>serviço</option></select></label></div>
+<p class="mut" id="pv" style="margin:6px 0 0"></p>
+<label class="ck"><input type="checkbox" name="cons"><span>Preço sob consulta</span></label>
+<b>Fotos</b><p class="mut" style="margin:0">Até 5. A primeira é a capa.</p><div id="fo"></div><label class="bt" id="fb"><span id="fbt">Adicionar fotos</span><input type="file" id="fi" accept="image/*" multiple></label>
+<label class="f">Descrição<textarea name="desc" maxlength="2500" placeholder="O que é e por que vale a pena"></textarea></label>
+<label class="f">O que está incluído<textarea name="inc" maxlength="1000" style="min-height:80px"></textarea></label>
+<label class="f">Duração, tamanho ou quantidade<input name="dur" maxlength="120" placeholder="4 horas, 500 g, até 4 pessoas"></label>
+<label class="f">Categoria<input name="cat" maxlength="60" list="cs"></label><datalist id="cs"></datalist>
+</form><button class="pri wide" id="outro">Salvar e adicionar outro</button><button class="wide del" id="rm">Excluir este item</button></div></dialog>
+<div id="t" role="status" popover="manual"></div>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const R=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const P=s=>{s=String(s||"").replace(/[^\d.,]/g,"");if(!s)return null;if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");const n=Number(s);return isFinite(n)&&n>0?Math.round(n*100)/100:null};
+const NC=["nome","resp","zap","tipo","local","hora","pag","site","sobre"],IC=["nome","preco","por","desc","inc","dur","cat"];
+let N={},I=[],cur=null,db=null,T,busy=0;
+/* armazenamento neste aparelho */
+const abre=()=>new Promise((ok,no)=>{const r=indexedDB.open("cadastro",1);r.onupgradeneeded=()=>r.result.createObjectStore("d");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(m,f)=>new Promise((ok,no)=>{if(!db)return ok();const t=db.transaction("d",m),r=f(t.objectStore("d"));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)});
+const falha=()=>say("Não deu para salvar neste aparelho. Baixe o arquivo antes de sair.");
+const put=(k,v)=>tx("readwrite",s=>s.put(v,k)).catch(falha),salvaN=()=>put("neg",N),salvaI=i=>{put("i"+i.id,i);put("ordem",I.map(x=>x.id))};
+function say(s,b,f){clearTimeout(T);const t=$("t");t.textContent=s;if(b){const x=document.createElement("button");x.textContent=b;x.onclick=()=>{hide();f()};t.append(x)}try{t.hidePopover()}catch{}try{t.showPopover()}catch{}T=setTimeout(hide,b?7000:3000)}
+function hide(){try{$("t").hidePopover()}catch{}}
+const val=i=>i.cons?null:P(i.preco),precoTx=i=>i.cons?"Sob consulta":val(i)?R(val(i))+" por "+i.por:"";
+const vazio=i=>!i.nome&&!i.preco&&!i.desc&&!i.inc&&!i.dur&&!i.cat&&!i.cons&&!i.fotos.length;
+const texto=i=>[i.desc,i.inc&&"✅ Inclui: "+i.inc,i.dur&&"⏱️ "+i.dur,"💰 "+precoTx(i)].map(s=>(s||"").trim()).filter(Boolean).join("\n\n");
+function tab(n){for(let k=1;k<4;k++){$("s"+k).hidden=k!=n}document.querySelectorAll("nav button").forEach(b=>b.dataset.tab==n?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current"));if(n==2)lista();if(n==3)conf();scrollTo(0,0)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)tab(+b.dataset.tab)});
+function lista(){$("ct").textContent=I.length?`${I.length} ${I.length>1?"itens cadastrados":"item cadastrado"}. Toque em um deles para mudar.`:"Cadastre um item de cada vez: nome, preço, fotos e descrição.";$("go3").hidden=!I.length;
+$("li").innerHTML=I.map(i=>`<li><button data-i="${E(i.id)}">${i.fotos[0]?`<img src="${E(i.fotos[0])}" alt="">`:'<span class="nf">Sem foto</span>'}<span><h3>${E(i.nome||"Item sem nome")}</h3>${precoTx(i)?E(precoTx(i)):'<span class="bad">Falta o preço</span>'}</span></button></li>`).join("")}
+$("li").onclick=e=>{const b=e.target.closest("[data-i]");if(b)edita(b.dataset.i)};
+function novo(){const i={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome:"",preco:"",por:cur?.por||I.at(-1)?.por||"unidade",cons:false,desc:"",inc:"",dur:"",cat:cur?.cat||"",fotos:[]};i.cat0=i.cat;I.push(i);edita(i.id)}
+function edita(id){cur=I.find(i=>i.id==id);if(!cur)return;const f=$("it").elements;IC.forEach(k=>f[k].value=cur[k]);f.cons.checked=cur.cons;$("dt").textContent=cur.nome?"Mudar item":"Novo item";$("cs").innerHTML=[...new Set(I.map(i=>i.cat).filter(Boolean))].map(c=>`<option value="${E(c)}">`).join("");fotos();prev();if(!$("dl").open)$("dl").showModal();$("dl").scrollTop=0}
+function prev(){$("it").elements.preco.disabled=cur.cons;$("pv").textContent=cur.cons?"":cur.preco?(val(cur)?"Vai aparecer assim: "+precoTx(cur):"Escreva só números, como 150 ou 150,00."):""}
+$("it").oninput=e=>{if(!cur||e.target.id=="fi")return;const k=e.target.name;cur[k]=k=="cons"?e.target.checked:e.target.value;prev();clearTimeout(cur.w);const c=cur;salvaI(limpo(c))};
+$("it").onsubmit=$("neg").onsubmit=e=>e.preventDefault();
+const limpo=i=>({id:i.id,nome:i.nome,preco:i.preco,por:i.por,cons:i.cons,desc:i.desc,inc:i.inc,dur:i.dur,cat:i.cat,fotos:i.fotos});
+function fotos(){$("fo").innerHTML=cur.fotos.map((f,k)=>`<div><img src="${E(f)}" alt="Foto ${k+1}">${k?"":"<span>Capa</span>"}${k?`<button type="button" data-c="${k}">Usar de capa</button>`:""}<button type="button" class="bad" data-x="${k}">Remover</button></div>`).join("");$("fb").hidden=cur.fotos.length>4}
+$("fo").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=cur;if(b.dataset.x){const k=+b.dataset.x,[f]=c.fotos.splice(k,1);say("Foto removida","Desfazer",()=>{c.fotos.splice(k,0,f);c.fotos.length=Math.min(5,c.fotos.length);salvaI(limpo(c));if(cur==c)fotos()})}else c.fotos.unshift(c.fotos.splice(+b.dataset.c,1)[0]);fotos();salvaI(limpo(c))};
+const reduz=a=>new Promise((ok,no)=>{const u=URL.createObjectURL(a),m=new Image;m.onload=()=>{const z=Math.min(1,1080/Math.min(m.naturalWidth,m.naturalHeight),1600/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(m.naturalWidth*z));c.height=Math.max(1,Math.round(m.naturalHeight*z));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=c.toDataURL("image/jpeg",.82);d.startsWith("data:image/jpeg")?ok(d):no()};m.onerror=()=>{URL.revokeObjectURL(u);no()};m.src=u});
+$("fi").onchange=async e=>{const c=cur,a=[...e.target.files],s=5-c.fotos.length;e.target.value="";let ruim=0;busy++;$("fbt").textContent="Preparando fotos…";for(const f of a.slice(0,s)){try{const d=await reduz(f);if(c.fotos.length<5)c.fotos.push(d)}catch{ruim++}}busy--;$("fbt").textContent="Adicionar fotos";if(I.includes(c))salvaI(limpo(c));if(cur==c)fotos();if(ruim)say("Uma foto não abriu. Tente em JPG ou PNG.");else if(a.length>s)say("São até 5 fotos por item. As outras ficaram de fora.")};
+function sai(){if(cur){const c={...cur};if(c.cat===cur.cat0)c.cat="";if(vazio(c)&&!busy)tira(cur)}}
+function tira(i){I=I.filter(x=>x!=i);tx("readwrite",s=>s.delete("i"+i.id)).catch(falha);put("ordem",I.map(x=>x.id))}
+$("dl").addEventListener("close",()=>{sai();cur=null;$("s3").hidden?lista():conf()});
+$("fim").onclick=()=>$("dl").close();$("add").onclick=()=>{cur=null;novo()};
+$("outro").onclick=()=>{const c={...cur};if(!c.nome.trim()){say("Dê um nome a este item primeiro.");$("it").elements.nome.focus();return}say("Item salvo");novo();$("it").elements.nome.focus()};
+$("rm").onclick=()=>{const c=cur,k=I.indexOf(c);tira(c);$("dl").close();say("Item excluído","Desfazer",()=>{I.splice(k,0,c);salvaI(limpo(c));lista()})};
+$("neg").oninput=e=>{N[e.target.name]=e.target.value;salvaN()};
+$("ok1").onchange=$("ok2").onchange=()=>{N.ok1=$("ok1").checked;N.ok2=$("ok2").checked;salvaN();conf()};
+/* envio */
+function faltas(){const f=[];if(!N.nome?.trim())f.push(["Nome do negócio",()=>campo("nome")]);if((N.zap||"").replace(/\D/g,"").length<10)f.push(["WhatsApp com DDD",()=>campo("zap")]);if(!I.length)f.push(["Pelo menos um item",()=>tab(2)]);I.forEach(i=>{if(!i.nome.trim())f.push(["Nome de um item",()=>edita(i.id)]);if(!precoTx(i))f.push([`Preço de ${i.nome||"um item sem nome"}`,()=>edita(i.id)])});return f}
+function campo(n){tab(1);$("neg").elements[n].focus()}
+const peso=()=>I.reduce((a,i)=>a+i.fotos.reduce((b,f)=>b+f.length,0),0)/1048576;
+function conf(){const f=faltas(),sf=I.filter(i=>!i.fotos.length).length;$("sm").innerHTML=`<p><b>${E(N.nome||"Seu negócio")}</b></p><p>${I.length} ${I.length==1?"item":"itens"} e ${I.reduce((a,i)=>a+i.fotos.length,0)} fotos.${sf?` ${sf} sem foto.`:""}</p>`;$("pbx").hidden=!f.length;$("pb").innerHTML=f.map((x,k)=>`<li><button data-k="${k}">${E(x[0])}</button></li>`).join("");$("pb").onclick=e=>{const b=e.target.closest("button");if(b)f[b.dataset.k][1]()};
+$("env").hidden=!pode();$("bai").classList.toggle("pri",!pode());$("dica").textContent=pode()?"Na próxima tela, escolha o WhatsApp e a conversa de quem vai montar o seu catálogo.":"Baixe o arquivo e envie como documento, pelo WhatsApp, para quem vai montar o seu catálogo."}
+const slug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)||"negocio";
+function arquivo(){const n={};NC.forEach(k=>n[k]=N[k]||"");n.ok1=!!N.ok1;n.ok2=!!N.ok2;
+const dados=JSON.stringify({v:1,data:new Date().toISOString(),negocio:n,itens:I.map(limpo)}).replace(/</g,"\\u003c");
+const linhas=[["Responsável",n.resp],["WhatsApp",n.zap],["Tipo",n.tipo],["Local",n.local],["Atendimento",n.hora],["Pagamento",n.pag],["Instagram ou site",n.site],["Uso das fotos e textos",n.ok1?"Autorizado":"Não autorizado"],["Revenda por parceiros",n.ok2?"Aceita conversar":"Não marcou"]].filter(x=>x[1]);
+const css="*{box-sizing:border-box}body{margin:0 auto;max-width:900px;padding:20px 16px;font:16px/1.5 system-ui,sans-serif;color:#171a3d}h1{margin:0}h2{font-size:20px;margin:0;overflow-wrap:anywhere}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}dt{color:#555a7d}dd{margin:0;overflow-wrap:anywhere}article{border-top:1px solid #c9cde6;padding:20px 0}.g{display:flex;gap:10px;overflow-x:auto;margin:10px 0}.g a{flex:none;color:#2438c9;text-align:center;font-size:14px}.g img{height:170px;border-radius:8px;display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0}button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border:1.5px solid #2438c9;border-radius:8px;background:#fff;color:#2438c9;margin:4px 8px 0 0;cursor:pointer}";
+const js='document.onclick=async e=>{const b=e.target.closest("button");if(!b)return;const i=JSON.parse(document.getElementById("copias").textContent)[b.dataset.i][b.dataset.k];let ok=1;try{await navigator.clipboard.writeText(i)}catch{const t=document.createElement("textarea");t.value=i;document.body.append(t);t.select();ok=document.execCommand("copy");t.remove()}const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=ok?"Copiado":"Não copiou";setTimeout(()=>b.textContent=o,1500)}';
+const cop=JSON.stringify(I.map(i=>({n:i.nome,p:val(i)?String(val(i)).replace(".",","):"",t:texto(i)}))).replace(/</g,"\\u003c"),S="<"+"/script>";
+const h=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${E(n.nome)}: catálogo</title><style>${css}</style></head><body><h1>${E(n.nome)}</h1><p>${E(n.sobre)}</p><dl>${linhas.map(x=>`<dt>${x[0]}</dt><dd>${E(x[1])}</dd>`).join("")}</dl>${I.map((i,k)=>`<article><h2>${k+1}. ${E(i.nome)}</h2><b>${E(precoTx(i))}</b>${i.cat?` · ${E(i.cat)}`:""}<div class="g">${i.fotos.map((f,j)=>`<a download="${String(k+1).padStart(2,"0")}-${j+1}-${slug(i.nome)}.jpg" href="${E(f)}"><img src="${E(f)}" alt="">Baixar foto</a>`).join("")}</div><pre>${E(texto(i))}</pre><button data-i="${k}" data-k="n">Copiar nome</button>${val(i)?`<button data-i="${k}" data-k="p">Copiar preço</button>`:""}<button data-i="${k}" data-k="t">Copiar texto</button></article>`).join("")}<script id="copias" type="application/json">${cop}${S}<script id="dados" type="application/json">${dados}${S}<script>${js}${S}</body></html>`;
+return new File([h],"catalogo-"+slug(n.nome)+".html",{type:"text/html"})}
+const pode=()=>{try{return !!navigator.canShare?.({files:[new File(["x"],"a.html",{type:"text/html"})]})&&peso()<45}catch{return false}};
+function pronto(){if(faltas().length){say("Complete o que falta antes de enviar.");$("pbx").scrollIntoView({block:"center"});return false}if(!N.ok1){say("Marque a autorização de uso dos textos e das fotos.");$("ok1").focus();return false}return true}
+function baixa(){const f=arquivo(),a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);say("Arquivo salvo nos downloads")}
+$("bai").onclick=()=>{if(pronto())baixa()};
+$("env").onclick=async()=>{if(!pronto())return;try{await navigator.share({files:[arquivo()]})}catch(e){if(e.name!="AbortError"){say("Este navegador não abriu o envio. Baixe o arquivo e mande pelo WhatsApp.")}}};
+/* abrir arquivo salvo: só aceita texto e fotos JPEG */
+$("imp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const j=JSON.parse(new DOMParser().parseFromString(await f.text(),"text/html").getElementById("dados").textContent);if(j.v!==1||!Array.isArray(j.itens))throw 0;const s=x=>typeof x=="string"?x:"",n={};NC.forEach(k=>n[k]=s(j.negocio?.[k]));n.ok1=j.negocio?.ok1===true;n.ok2=j.negocio?.ok2===true;
+const it=j.itens.map((i,k)=>{const o={id:Date.now().toString(36)+"x"+k,cons:i.cons===true,fotos:(Array.isArray(i.fotos)?i.fotos:[]).filter(x=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x)).slice(0,5)};IC.forEach(q=>o[q]=s(i[q]));return o});
+const aN=N,aI=I,poe=(a,b)=>{N=a;I=b;tx("readwrite",s=>{s.clear();s.put(N,"neg");s.put(I.map(x=>x.id),"ordem");I.forEach(x=>s.put(limpo(x),"i"+x.id))}).catch(falha);mostra();tab(2)};poe(n,it);say("Arquivo aberto",aI.length||aN.nome?"Desfazer":"",()=>poe(aN,aI))}catch{say("Este arquivo não foi criado por este formulário.")}};
+function mostra(){const f=$("neg").elements;NC.forEach(k=>f[k].value=N[k]||"");$("ok1").checked=!!N.ok1;$("ok2").checked=!!N.ok2}
+(async()=>{try{db=await abre();N=await tx("readonly",s=>s.get("neg"))||{};const o=await tx("readonly",s=>s.get("ordem"))||[];for(const id of o){const i=await tx("readonly",s=>s.get("i"+id));if(i)I.push(i)}navigator.storage?.persist?.()}catch{db=null;falha()}mostra();tab(I.length?2:1)})();
+</script></body></html>
